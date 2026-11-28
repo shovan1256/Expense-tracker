@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Expense Tracker</title>
+  <title>TakaFlow</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%231e1b4b'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='38' height='38' rx='11' fill='url(%23g)'/%3E%3Cpath d='M9 15.5h18a2.5 2.5 0 0 1 2.5 2.5v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V16a4 4 0 0 1 4-4h13' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 21h8.5v5H21a2.5 2.5 0 0 1 0-5Z' fill='none' stroke='white' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='23.5' r='.8' fill='white'/%3E%3Cpath d='M11 18.5c2-2 3.2 2 5.2 0s3.2 2 5.2 0' fill='none' stroke='%236ee7b7' stroke-width='1.5' stroke-linecap='round'/%3E%3Ctext x='19' y='11' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='8' font-weight='700'%3E৳%3C/text%3E%3C/svg%3E" />
   <style>
     * {
       box-sizing: border-box;
@@ -395,126 +396,1094 @@
         width: 100%;
       }
     }
+    :root {
+      color-scheme: light;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-input: #ffffff;
+      --bg-item: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --surface: #ffffff;
+      --page: #f8fafc;
+      --border: #e2e8f0;
+      --heading: #0f172a;
+      --muted: #64748b;
+      --primary: #059669;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-input: #0f172a;
+      --bg-item: #172235;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --surface: #1e293b;
+      --page: #0b1120;
+      --border: #334155;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #34d399;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    body {
+      background: var(--page);
+      color: #334155;
+      padding: 28px 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .topbar h1 {
+      font-size: clamp(22px, 2vw, 28px);
+      letter-spacing: -0.035em;
+    }
+    .topbar p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .budget-set-form {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .budget-set-form input {
+      width: 174px;
+      border: 0;
+      box-shadow: none;
+    }
+    .budget-set-form input:focus {
+      box-shadow: none;
+    }
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      position: relative;
+      min-height: 126px;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      border-top: 3px solid #cbd5e1;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .kpi-card-today { border-top-color: #3b82f6; }
+    .kpi-card-month { border-top-color: var(--primary); }
+    .kpi-card-budget { border-top-color: #8b5cf6; }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: clamp(22px, 2vw, 29px);
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+    .left-column {
+      display: grid;
+      align-content: start;
+      gap: 16px;
+      min-width: 0;
+    }
+    .right-column {
+      min-width: 0;
+      align-self: stretch;
+    }
+    .card {
+      margin: 0;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .section-header {
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input,
+    select {
+      height: 38px;
+      padding: 0 11px;
+      border-color: #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .btn:hover,
+    .btn-edit:hover,
+    .btn-delete:hover {
+      transform: translateY(-1px);
+    }
+    .btn-budget,
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-budget:hover,
+    .btn-primary:hover {
+      background: #047857;
+    }
+    .btn-primary {
+      min-height: 42px;
+      font-size: 14px;
+    }
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 12px;
+    }
+    .form-group label {
+      margin-bottom: 6px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+    }
+    .history-card {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: calc(100vh - 32px);
+      min-height: 520px;
+      min-width: 0;
+    }
+    .history-card > .section-header {
+      align-items: flex-start;
+    }
+    .history-controls {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(130px, auto) auto;
+      width: min(100%, 540px);
+      gap: 8px;
+    }
+    .history-search {
+      width: 100%;
+      min-width: 0;
+    }
+    .history-controls select {
+      min-width: 0;
+    }
+    #expenseList {
+      flex: 1 1 auto;
+      min-height: 280px;
+      overflow: auto;
+      padding-right: 3px;
+      scrollbar-color: #cbd5e1 transparent;
+      scrollbar-width: thin;
+    }
+    .expense-item {
+      gap: 14px;
+      padding: 14px 12px;
+      margin-bottom: 9px;
+      border-color: #edf1f5;
+      border-radius: 10px;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .expense-item:hover {
+      background: #fff;
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .item-left {
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .item-left > div {
+      min-width: 0;
+    }
+    .item-note {
+      overflow-wrap: anywhere;
+    }
+    .badge {
+      padding: 5px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .item-right {
+      flex: 0 0 auto;
+      gap: 5px;
+    }
+    .item-amount {
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .btn-delete,
+    .btn-edit {
+      padding: 6px 8px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .progress-track {
+      height: 10px;
+      margin-top: 4px;
+      background: #f1f5f9;
+    }
+    .progress-meta {
+      margin-top: 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .category-breakdown {
+      grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.5fr);
+      gap: 18px;
+    }
+    .category-donut {
+      width: min(100%, 170px);
+    }
+    .category-breakdown-list {
+      gap: 12px;
+    }
+    .empty-state {
+      padding: 22px 14px;
+      border-color: #dbe3ec;
+      border-radius: 10px;
+      background: #fbfdff;
+    }
+    @media (min-width: 850px) {
+      body {
+        padding: 30px clamp(24px, 4vw, 64px);
+      }
+    }
+    @media (max-width: 1050px) and (min-width: 769px) {
+      .card {
+        padding: 18px;
+      }
+      .history-controls {
+        grid-template-columns: minmax(120px, 1fr) minmax(112px, auto);
+        width: 100%;
+      }
+      .history-search {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (min-width: 769px) {
+      .workspace-grid {
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 16px;
+      }
+      .container {
+        max-width: 1140px;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .history-card {
+        position: static;
+        max-height: none;
+        min-height: 0;
+      }
+      #expenseList {
+        max-height: 60vh;
+        min-height: 160px;
+      }
+      .history-controls {
+        width: 100%;
+      }
+    }
+    @media (max-width: 650px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      body {
+        padding: 16px 12px;
+      }
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .budget-set-form {
+        width: 100%;
+      }
+      .budget-set-form input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .kpi-card {
+        min-height: 96px;
+        padding: 16px;
+      }
+      .card {
+        padding: 17px;
+        border-radius: 12px;
+      }
+      .workspace-grid,
+      .left-column {
+        gap: 14px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .full-span {
+        grid-column: auto;
+      }
+      .history-card > .section-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .history-controls {
+        grid-template-columns: 1fr;
+      }
+      .history-controls select,
+      .history-controls button {
+        width: 100%;
+      }
+      .category-breakdown {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .category-donut {
+        width: min(52vw, 170px);
+      }
+      .expense-item {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .item-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(99, 102, 241, 0.08), transparent 34rem),
+        radial-gradient(ellipse at 92% 18%, rgba(16, 185, 129, 0.06), transparent 30rem),
+        #f1f5f9;
+    }
+    .topbar {
+      position: relative;
+      overflow: hidden;
+      min-height: 112px;
+      padding: 22px 26px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+    .header-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.18s ease;
+    }
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 3px solid rgba(167, 243, 208, 0.7);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+    }
+    .theme-icon-sun {
+      display: none;
+    }
+    :root[data-theme="dark"] .theme-icon-sun {
+      display: block;
+    }
+    :root[data-theme="dark"] .theme-icon-moon {
+      display: none;
+    }
+    :root[data-theme="dark"] .theme-toggle {
+      border-color: rgba(167, 243, 208, 0.3);
+      background: rgba(15, 23, 42, 0.55);
+      color: #d1fae5;
+    }
+    .topbar::after {
+      position: absolute;
+      right: -54px;
+      bottom: -132px;
+      width: 290px;
+      height: 220px;
+      border: 1px solid rgba(167, 243, 208, 0.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(167, 243, 208, 0.035), 0 0 0 50px rgba(167, 243, 208, 0.025);
+      content: "";
+      pointer-events: none;
+    }
+    .brand-lockup {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: block;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      filter: drop-shadow(0 3px 8px rgba(5, 150, 105, 0.2));
+    }
+    .topbar h1 {
+      color: #fff;
+      font-size: 25px;
+      letter-spacing: -0.045em;
+    }
+    .topbar p {
+      margin-top: 2px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .budget-set-form {
+      position: relative;
+      z-index: 1;
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      backdrop-filter: blur(8px);
+    }
+    .budget-set-form input {
+      color: #fff;
+      background: transparent;
+    }
+    .budget-set-form input::placeholder {
+      color: #cbd5e1;
+    }
+    .budget-set-form input:focus {
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .btn-budget,
+    .btn-primary {
+      background: linear-gradient(115deg, #4f46e5 0%, #059669 100%);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18);
+    }
+    .btn-budget:hover,
+    .btn-primary:hover {
+      background: linear-gradient(115deg, #4338ca 0%, #047857 100%);
+    }
+    .btn-dark {
+      background: #4f46e5;
+    }
+    .btn-dark:hover {
+      background: #4338ca;
+    }
+    .kpi-card {
+      min-height: 132px;
+      border: 1px solid #e2e8f0;
+      border-top: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .kpi-card-today {
+      border-top: 3px solid #4f46e5;
+    }
+    .kpi-card-month {
+      border-top: 3px solid #059669;
+    }
+    .kpi-card-budget {
+      border-top: 3px solid #0891b2;
+    }
+    .kpi-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 11px;
+    }
+    .kpi-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+    .kpi-icon-today {
+      color: #4f46e5;
+      background: #eef2ff;
+    }
+    .kpi-icon-month {
+      color: #059669;
+      background: #ecfdf5;
+    }
+    .kpi-icon-budget {
+      color: #0891b2;
+      background: #ecfeff;
+    }
+    .stat-value,
+    .item-amount,
+    .category-donut-total,
+    .category-breakdown-amount,
+    #budgetAlert,
+    #budgetLimitText {
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-value {
+      margin-top: 10px;
+      font-size: 27px;
+      letter-spacing: -0.04em;
+    }
+    #remainingBudget.text-emerald {
+      color: #0891b2;
+    }
+    #remainingBudget.text-red {
+      color: #dc2626;
+    }
+    .badge {
+      border: 1px solid transparent;
+      padding: 5px 10px;
+    }
+    .badge-Food {
+      border-color: #fed7aa;
+      background: #fff7ed;
+    }
+    .badge-Transport {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+    .badge-Shopping {
+      border-color: #e9d5ff;
+      background: #faf5ff;
+    }
+    .badge-Bills {
+      border-color: #fecdd3;
+      background: #fff1f2;
+    }
+    .badge-Health {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+    }
+    .badge-Others {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+    .item-amount,
+    .category-breakdown-amount,
+    .category-donut-total,
+    #budgetLimitText {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 19px;
+      }
+      .topbar h1 {
+        font-size: 23px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .budget-set-form {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+      }
+      .budget-set-form input {
+        width: auto;
+        min-width: 0;
+      }
+      .theme-toggle {
+        padding: 0 11px;
+      }
+    }
+    body,
+    .card,
+    .kpi-card,
+    .expense-item,
+    .section-title,
+    .stat-label,
+    .stat-value,
+    .section-sub,
+    .form-group label,
+    .item-note,
+    .item-date,
+    .item-amount,
+    input,
+    select,
+    .category-donut-center,
+    .category-donut-label,
+    .category-donut-total,
+    .category-breakdown-track,
+    .category-breakdown-amount,
+    .category-breakdown-share,
+    .empty-state,
+    .btn-edit,
+    .btn-cancel {
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+    .card,
+    .kpi-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+    .section-title,
+    .stat-value,
+    .item-note,
+    .item-amount {
+      color: var(--text-primary);
+    }
+    .stat-label,
+    .section-sub,
+    .item-date,
+    .category-donut-label,
+    .category-breakdown-share {
+      color: var(--text-secondary);
+    }
+    input,
+    select {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .expense-item {
+      background-color: var(--bg-item);
+      border-color: var(--border-color);
+    }
+    .category-donut-center {
+      background-color: var(--bg-card);
+    }
+    .category-breakdown-track,
+    .progress-track {
+      background-color: var(--bg-item);
+    }
+    .empty-state {
+      color: var(--text-secondary);
+      background-color: var(--bg-item);
+      border-color: var(--border-color);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(99, 102, 241, 0.12), transparent 34rem),
+        radial-gradient(ellipse at 92% 18%, rgba(16, 185, 129, 0.08), transparent 30rem),
+        var(--bg-page);
+      color: var(--text-primary);
+    }
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .kpi-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    [data-theme="dark"] .kpi-card-today {
+      border-top-color: #818cf8;
+    }
+    [data-theme="dark"] .kpi-card-month {
+      border-top-color: #34d399;
+    }
+    [data-theme="dark"] .kpi-card-budget {
+      border-top-color: #22d3ee;
+    }
+    [data-theme="dark"] .section-title,
+    [data-theme="dark"] .stat-value,
+    [data-theme="dark"] .item-note,
+    [data-theme="dark"] .item-amount,
+    [data-theme="dark"] .category-donut-total,
+    [data-theme="dark"] .category-breakdown-name,
+    [data-theme="dark"] .category-breakdown-amount {
+      color: var(--text-primary);
+    }
+    [data-theme="dark"] .text-emerald {
+      color: #34d399;
+    }
+    [data-theme="dark"] #remainingBudget.text-red {
+      color: #f87171;
+    }
+    [data-theme="dark"] .stat-label,
+    [data-theme="dark"] .section-sub,
+    [data-theme="dark"] .item-date,
+    [data-theme="dark"] .form-group label,
+    [data-theme="dark"] .category-donut-label,
+    [data-theme="dark"] .category-breakdown-share {
+      color: var(--text-secondary);
+    }
+    [data-theme="dark"] input,
+    [data-theme="dark"] select {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    [data-theme="dark"] input::placeholder {
+      color: #64748b;
+    }
+    [data-theme="dark"] .budget-set-form input {
+      background-color: transparent;
+      border-color: transparent;
+    }
+    [data-theme="dark"] .expense-item {
+      background-color: var(--bg-item);
+      border-color: var(--border-color);
+    }
+    [data-theme="dark"] .expense-item:hover {
+      background-color: #202f45;
+      border-color: #475569;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    [data-theme="dark"] .category-donut-center {
+      background-color: var(--bg-card);
+    }
+    [data-theme="dark"] .category-breakdown-track,
+    [data-theme="dark"] .progress-track {
+      background-color: #0f172a;
+    }
+    [data-theme="dark"] .empty-state {
+      color: var(--text-secondary);
+      background-color: var(--bg-item);
+      border-color: #475569;
+    }
+    [data-theme="dark"] .progress-meta {
+      color: #cbd5e1;
+    }
+    [data-theme="dark"] .btn-edit,
+    [data-theme="dark"] .btn-cancel {
+      color: #e2e8f0;
+      background-color: #334155;
+    }
+    [data-theme="dark"] .btn-edit:hover,
+    [data-theme="dark"] .btn-cancel:hover {
+      background-color: #475569;
+    }
+    [data-theme="dark"] .btn-delete:hover {
+      background-color: rgba(220, 38, 38, 0.18);
+    }
+    [data-theme="dark"] .badge-Food {
+      color: #fdba74;
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(251, 146, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-Transport {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    [data-theme="dark"] .badge-Shopping {
+      color: #d8b4fe;
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+    [data-theme="dark"] .badge-Bills {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    [data-theme="dark"] .badge-Health {
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.16);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+    [data-theme="dark"] .badge-Others {
+      color: #cbd5e1;
+      background: rgba(100, 116, 139, 0.2);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    [data-theme="dark"] .kpi-icon-today {
+      color: #a5b4fc;
+      background: rgba(79, 70, 229, 0.2);
+    }
+    [data-theme="dark"] .kpi-icon-month {
+      color: #6ee7b7;
+      background: rgba(5, 150, 105, 0.18);
+    }
+    [data-theme="dark"] .kpi-icon-budget {
+      color: #67e8f9;
+      background: rgba(8, 145, 178, 0.18);
+    }
+    [data-theme="dark"] .alert-warn {
+      color: #fde68a;
+      background: rgba(217, 119, 6, 0.18);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    [data-theme="dark"] .alert-danger {
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    [data-theme="dark"] .progress-fill {
+      filter: drop-shadow(0 0 5px currentColor);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Daily Expense Tracker</h1>
-      <p>Track your daily spending & manage your monthly budget in BDT (৳)</p>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <svg class="brand-logo" viewBox="0 0 38 38" role="img" aria-label="TakaFlow logo" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1e1b4b" />
+              <stop offset="1" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+          <rect width="38" height="38" rx="11" fill="url(#brandGradient)" />
+          <path d="M9 15.5h18a2.5 2.5 0 0 1 2.5 2.5v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V16a4 4 0 0 1 4-4h13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 21h8.5v5H21a2.5 2.5 0 0 1 0-5Z" fill="none" stroke="#fff" stroke-width="1.6" />
+          <circle cx="23" cy="23.5" r=".8" fill="#fff" />
+          <path d="M11 18.5c2-2 3.2 2 5.2 0s3.2 2 5.2 0" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round" />
+          <text x="19" y="11" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="8" font-weight="700">৳</text>
+        </svg>
+        <div>
+          <h1>TakaFlow</h1>
+          <p>Smart Daily Expense &amp; Budget Manager</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <form id="budgetForm" class="budget-set-form" aria-label="Set monthly budget">
+          <input type="number" id="budgetInput" min="1" step="any" placeholder="Set monthly budget" aria-label="Monthly budget amount" required />
+          <button type="submit" class="btn btn-budget">Set Budget</button>
+        </form>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6m12 12 1.4 1.4M2.5 12h2m15 0h2M4.6 19.4 6 18m12-12 1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+      </div>
     </header>
 
     <!-- Summary Cards -->
     <section class="grid-3">
-      <div class="card">
-        <div class="stat-label">Today's Expense</div>
+      <div class="card kpi-card kpi-card-today">
+        <div class="kpi-heading">
+          <div class="stat-label">Today's Expense</div>
+          <span class="kpi-icon kpi-icon-today" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 7h3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
         <div id="todayTotal" class="stat-value">৳ 0</div>
       </div>
-      <div class="card">
-        <div class="stat-label">This Month's Expense</div>
+      <div class="card kpi-card kpi-card-month">
+        <div class="kpi-heading">
+          <div class="stat-label">This Month's Expense</div>
+          <span class="kpi-icon kpi-icon-month" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M8 3.5v3M16 3.5v3M4 9h16M8 13h3M8 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
         <div id="monthTotal" class="stat-value text-emerald">৳ 0</div>
       </div>
-      <div class="card">
-        <div class="stat-label">Remaining Budget</div>
+      <div class="card kpi-card kpi-card-budget">
+        <div class="kpi-heading">
+          <div class="stat-label">Remaining Budget</div>
+          <span class="kpi-icon kpi-icon-budget" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5v17M16 7.5c-.6-1.1-1.8-1.7-3.8-1.7-2.1 0-3.5 1-3.5 2.6 0 4.2 7.5 1.8 7.5 6 0 1.7-1.5 2.8-3.9 2.8-1.8 0-3.3-.6-4.1-1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
         <div id="remainingBudget" class="stat-value text-muted">Not Set</div>
       </div>
     </section>
 
-    <!-- Monthly Budget Section -->
-    <section class="card">
-      <div class="section-header">
-        <div>
-          <div class="section-title">Monthly Budget Limit</div>
-          <div class="section-sub">Set a monthly limit to get spending alerts</div>
-        </div>
-        <form id="budgetForm" class="inline-form">
-          <input type="number" id="budgetInput" min="1" step="any" placeholder="e.g. 15000" required style="width: 140px;" />
-          <button type="submit" class="btn btn-dark">Save</button>
-        </form>
-      </div>
-
-      <div id="budgetProgressWrapper" class="hidden">
-        <div class="progress-track">
-          <div id="budgetBar" class="progress-fill"></div>
-        </div>
-        <div class="progress-meta">
-          <span id="budgetPercentText">0% used</span>
-          <span id="budgetLimitText">Limit: ৳ 0</span>
-        </div>
-        <div id="budgetAlert" class="alert-box hidden"></div>
-      </div>
-    </section>
-
-    <!-- Monthly Category Breakdown -->
-    <section class="card" aria-labelledby="categoryBreakdownTitle">
-      <div class="section-header">
-        <div>
-          <div id="categoryBreakdownTitle" class="section-title">Monthly Spending by Category</div>
-          <div class="section-sub">Current month's expense distribution</div>
-        </div>
-      </div>
-      <div id="categoryBreakdownContent"></div>
-    </section>
-
-    <!-- Add Expense Form -->
-    <section class="card">
-      <div class="section-header">
-        <div id="expenseFormTitle" class="section-title">Add New Expense</div>
-      </div>
-      <form id="expenseForm" class="form-grid">
-        <div class="form-group">
-          <label>Amount (৳) *</label>
-          <input type="number" id="amount" min="1" step="any" required placeholder="e.g. 150" />
-        </div>
-        <div class="form-group">
-          <label>Category *</label>
-          <select id="category">
-            <option value="Food">Food</option>
-            <option value="Transport">Transport</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Bills">Bills</option>
-            <option value="Health">Health</option>
-            <option value="Others">Others</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Note (Optional)</label>
-          <input type="text" id="note" placeholder="e.g. Lunch or Rickshaw fare" />
-        </div>
-        <div class="form-group">
-          <label>Date *</label>
-          <input type="date" id="date" required />
-        </div>
-        <div class="full-span">
-          <div class="form-actions">
-            <button type="submit" id="expenseSubmitButton" class="btn btn-primary">+ Add Expense</button>
-            <button type="button" id="cancelEditButton" class="btn btn-cancel hidden">Cancel</button>
+    <main class="workspace-grid">
+      <div class="left-column">
+        <!-- Add Expense Form -->
+        <section class="card">
+          <div class="section-header">
+            <div id="expenseFormTitle" class="section-title">Add New Expense</div>
           </div>
-        </div>
-      </form>
-    </section>
+          <form id="expenseForm" class="form-grid">
+            <div class="form-group">
+              <label for="amount">Amount (৳) *</label>
+              <input type="number" id="amount" min="1" step="any" required placeholder="e.g. 150" />
+            </div>
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Health">Health</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="note">Note (Optional)</label>
+              <input type="text" id="note" placeholder="e.g. Lunch or Rickshaw fare" />
+            </div>
+            <div class="form-group">
+              <label for="date">Date *</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="full-span">
+              <div class="form-actions">
+                <button type="submit" id="expenseSubmitButton" class="btn btn-primary">+ Add Expense</button>
+                <button type="button" id="cancelEditButton" class="btn btn-cancel hidden">Cancel</button>
+              </div>
+            </div>
+          </form>
+        </section>
 
-    <!-- Expense History -->
-    <section class="card">
-      <div class="section-header">
-        <div class="section-title">Expense History</div>
-        <div class="history-controls">
-          <input type="search" id="expenseSearch" class="history-search" placeholder="Search by note or category..." aria-label="Search expenses by note or category" />
-          <select id="filterSelect">
-            <option value="All">All Expenses</option>
-            <option value="Today">Today</option>
-            <option value="Food">Food</option>
-            <option value="Transport">Transport</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Bills">Bills</option>
-            <option value="Health">Health</option>
-            <option value="Others">Others</option>
-          </select>
-          <button type="button" id="downloadCsvButton" class="btn btn-dark">Download CSV</button>
-        </div>
+        <!-- Monthly Budget Progress -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Monthly Budget Progress</div>
+              <div class="section-sub">Your spending against this month's limit</div>
+            </div>
+          </div>
+          <div id="budgetProgressWrapper" class="hidden">
+            <div class="progress-track">
+              <div id="budgetBar" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="budgetPercentText">0% used</span>
+              <span id="budgetLimitText">Limit: ৳ 0</span>
+            </div>
+            <div id="budgetAlert" class="alert-box hidden"></div>
+          </div>
+        </section>
+
+        <!-- Monthly Category Breakdown -->
+        <section class="card" aria-labelledby="categoryBreakdownTitle">
+          <div class="section-header">
+            <div>
+              <div id="categoryBreakdownTitle" class="section-title">Monthly Spending by Category</div>
+              <div class="section-sub">Current month's expense distribution</div>
+            </div>
+          </div>
+          <div id="categoryBreakdownContent"></div>
+        </section>
       </div>
-      <div id="expenseList"></div>
-    </section>
+
+      <!-- Expense History -->
+      <div class="right-column">
+        <section class="card history-card">
+          <div class="section-header">
+            <div class="section-title">Expense History</div>
+            <div class="history-controls">
+              <input type="search" id="expenseSearch" class="history-search" placeholder="Search by note or category..." aria-label="Search expenses by note or category" />
+              <select id="filterSelect" aria-label="Filter expenses">
+                <option value="All">All Expenses</option>
+                <option value="Today">Today</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Health">Health</option>
+                <option value="Others">Others</option>
+              </select>
+              <button type="button" id="downloadCsvButton" class="btn btn-dark">Download CSV</button>
+            </div>
+          </div>
+          <div id="expenseList"></div>
+        </section>
+      </div>
+    </main>
   </div>
 
   <script>
@@ -524,6 +1493,8 @@
     const expenseForm = document.getElementById('expenseForm');
     const budgetForm = document.getElementById('budgetForm');
     const budgetInput = document.getElementById('budgetInput');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleLabel = document.getElementById('themeToggleLabel');
     const dateInput = document.getElementById('date');
     const filterSelect = document.getElementById('filterSelect');
     const expenseSearch = document.getElementById('expenseSearch');
@@ -551,6 +1522,38 @@
       Others: '#64748b'
     };
     let editingExpenseId = null;
+
+    function applyTheme(theme, persist = false) {
+      const selectedTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = selectedTheme;
+      themeToggle.setAttribute('aria-pressed', String(selectedTheme === 'dark'));
+      themeToggle.setAttribute(
+        'aria-label',
+        `Switch to ${selectedTheme === 'dark' ? 'light' : 'dark'} mode`
+      );
+      themeToggleLabel.textContent = selectedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+      if (persist) {
+        try {
+          localStorage.setItem('takaflow_theme', selectedTheme);
+        } catch (error) {
+          console.error('Unable to save theme preference:', error);
+          window.alert('Your theme preference could not be saved in browser storage.');
+        }
+      }
+    }
+
+    let savedTheme = 'light';
+    try {
+      savedTheme = localStorage.getItem('takaflow_theme') === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+      console.error('Unable to load theme preference:', error);
+    }
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme, true);
+    });
 
     function getLocalDateKey(date = new Date()) {
       const year = date.getFullYear();
