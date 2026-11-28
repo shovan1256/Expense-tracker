@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Expense Tracker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    header p {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .grid-3 .card {
+      margin-bottom: 0;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #0f172a;
+    }
+    .text-emerald { color: #059669; }
+    .text-red { color: #dc2626; }
+    .text-muted { color: #94a3b8; }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: #64748b;
+    }
+    .inline-form {
+      display: flex;
+      gap: 8px;
+    }
+    .history-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .history-search {
+      width: 240px;
+      max-width: 100%;
+    }
+    input, select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: #1e293b;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-dark {
+      background: #1e293b;
+      color: #fff;
+    }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-primary {
+      background: #059669;
+      color: #fff;
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+    }
+    .btn-primary:hover { background: #047857; }
+    
+    .hidden { display: none !important; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #10b981;
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+    .alert-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .alert-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .alert-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+    }
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-Food { background: #ffedd5; color: #c2410c; }
+    .badge-Transport { background: #dbeafe; color: #1d4ed8; }
+    .badge-Shopping { background: #f3e8ff; color: #7e22ce; }
+    .badge-Bills { background: #ffe4e6; color: #be123c; }
+    .badge-Health { background: #ccfbf1; color: #0f766e; }
+    .badge-Others { background: #e2e8f0; color: #334155; }
+    
+    .item-note {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .item-date {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .item-amount {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+    .btn-delete:hover {
+      background: #fee2e2;
+    }
+    .btn-edit {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-edit:hover {
+      background: #cbd5e1;
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .form-actions .btn-primary {
+      flex: 1;
+    }
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-cancel:hover {
+      background: #cbd5e1;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: #94a3b8;
+      font-size: 14px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .category-breakdown {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.6fr);
+      align-items: center;
+      gap: 28px;
+    }
+    .category-donut {
+      width: min(100%, 210px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(#e2e8f0 0% 100%);
+    }
+    .category-donut-center {
+      width: 68%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+    .category-donut-label {
+      color: #64748b;
+      font-size: 12px;
+    }
+    .category-donut-total {
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .category-breakdown-list {
+      display: grid;
+      gap: 14px;
+    }
+    .category-breakdown-item {
+      min-width: 0;
+    }
+    .category-breakdown-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .category-breakdown-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .category-color-dot {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 10px;
+      border-radius: 50%;
+    }
+    .category-breakdown-amount {
+      color: #0f172a;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .category-breakdown-share {
+      color: #64748b;
+      font-size: 12px;
+      margin-left: 5px;
+    }
+    .category-breakdown-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    .category-breakdown-fill {
+      height: 100%;
+      border-radius: inherit;
+      transition: width 0.3s ease;
+    }
+    @media (max-width: 560px) {
+      .category-breakdown {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .category-donut {
+        width: min(60vw, 190px);
+      }
+      .history-controls,
+      .history-search,
+      .history-controls select,
+      .history-controls button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Expense Tracker</h1>
+      <p>Track your daily spending & manage your monthly budget in BDT (৳)</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="grid-3">
+      <div class="card">
+        <div class="stat-label">Today's Expense</div>
+        <div id="todayTotal" class="stat-value">৳ 0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">This Month's Expense</div>
+        <div id="monthTotal" class="stat-value text-emerald">৳ 0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Remaining Budget</div>
+        <div id="remainingBudget" class="stat-value text-muted">Not Set</div>
+      </div>
+    </section>
+
+    <!-- Monthly Budget Section -->
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Monthly Budget Limit</div>
+          <div class="section-sub">Set a monthly limit to get spending alerts</div>
+        </div>
+        <form id="budgetForm" class="inline-form">
+          <input type="number" id="budgetInput" min="1" step="any" placeholder="e.g. 15000" required style="width: 140px;" />
+          <button type="submit" class="btn btn-dark">Save</button>
+        </form>
+      </div>
+
+      <div id="budgetProgressWrapper" class="hidden">
+        <div class="progress-track">
+          <div id="budgetBar" class="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="budgetPercentText">0% used</span>
+          <span id="budgetLimitText">Limit: ৳ 0</span>
+        </div>
+        <div id="budgetAlert" class="alert-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- Monthly Category Breakdown -->
+    <section class="card" aria-labelledby="categoryBreakdownTitle">
+      <div class="section-header">
+        <div>
+          <div id="categoryBreakdownTitle" class="section-title">Monthly Spending by Category</div>
+          <div class="section-sub">Current month's expense distribution</div>
+        </div>
+      </div>
+      <div id="categoryBreakdownContent"></div>
+    </section>
+
+    <!-- Add Expense Form -->
+    <section class="card">
+      <div class="section-header">
+        <div id="expenseFormTitle" class="section-title">Add New Expense</div>
+      </div>
+      <form id="expenseForm" class="form-grid">
+        <div class="form-group">
+          <label>Amount (৳) *</label>
+          <input type="number" id="amount" min="1" step="any" required placeholder="e.g. 150" />
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Health">Health</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Note (Optional)</label>
+          <input type="text" id="note" placeholder="e.g. Lunch or Rickshaw fare" />
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="full-span">
+          <div class="form-actions">
+            <button type="submit" id="expenseSubmitButton" class="btn btn-primary">+ Add Expense</button>
+            <button type="button" id="cancelEditButton" class="btn btn-cancel hidden">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Expense History -->
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title">Expense History</div>
+        <div class="history-controls">
+          <input type="search" id="expenseSearch" class="history-search" placeholder="Search by note or category..." aria-label="Search expenses by note or category" />
+          <select id="filterSelect">
+            <option value="All">All Expenses</option>
+            <option value="Today">Today</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Health">Health</option>
+            <option value="Others">Others</option>
+          </select>
+          <button type="button" id="downloadCsvButton" class="btn btn-dark">Download CSV</button>
+        </div>
+      </div>
+      <div id="expenseList"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'daily_expenses_bdt';
+    const BUDGET_KEY = 'monthly_budget_bdt';
+
+    const expenseForm = document.getElementById('expenseForm');
+    const budgetForm = document.getElementById('budgetForm');
+    const budgetInput = document.getElementById('budgetInput');
+    const dateInput = document.getElementById('date');
+    const filterSelect = document.getElementById('filterSelect');
+    const expenseSearch = document.getElementById('expenseSearch');
+    const downloadCsvButton = document.getElementById('downloadCsvButton');
+    const expenseFormTitle = document.getElementById('expenseFormTitle');
+    const expenseSubmitButton = document.getElementById('expenseSubmitButton');
+    const cancelEditButton = document.getElementById('cancelEditButton');
+    const expenseList = document.getElementById('expenseList');
+    const todayTotal = document.getElementById('todayTotal');
+    const monthTotal = document.getElementById('monthTotal');
+    const remainingBudget = document.getElementById('remainingBudget');
+    const budgetProgressWrapper = document.getElementById('budgetProgressWrapper');
+    const budgetBar = document.getElementById('budgetBar');
+    const budgetPercentText = document.getElementById('budgetPercentText');
+    const budgetLimitText = document.getElementById('budgetLimitText');
+    const budgetAlert = document.getElementById('budgetAlert');
+    const categoryBreakdownContent = document.getElementById('categoryBreakdownContent');
+    const expenseCategories = ['Food', 'Transport', 'Shopping', 'Bills', 'Health', 'Others'];
+    const categoryColors = {
+      Food: '#f97316',
+      Transport: '#3b82f6',
+      Shopping: '#a855f7',
+      Bills: '#f43f5e',
+      Health: '#14b8a6',
+      Others: '#64748b'
+    };
+    let editingExpenseId = null;
+
+    function getLocalDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function normalizeDateKey(value) {
+      if (value instanceof Date && !Number.isNaN(value.getTime())) {
+        return getLocalDateKey(value);
+      }
+
+      if (typeof value !== 'string') return '';
+      const datePart = value.match(/^(\d{4}-\d{2}-\d{2})(?:$|T)/)?.[1];
+      if (datePart) {
+        const [year, month, day] = datePart.split('-').map(Number);
+        const parsedDate = new Date(year, month - 1, day);
+        if (
+          parsedDate.getFullYear() === year &&
+          parsedDate.getMonth() === month - 1 &&
+          parsedDate.getDate() === day
+        ) {
+          return datePart;
+        }
+      }
+
+      const parsedDate = new Date(value);
+      return Number.isNaN(parsedDate.getTime()) ? '' : getLocalDateKey(parsedDate);
+    }
+
+    function formatCurrency(amount) {
+      return `৳ ${Number(amount).toLocaleString('en-BD', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    function formatDate(dateKey) {
+      const [year, month, day] = dateKey.split('-').map(Number);
+      return new Date(year, month - 1, day).toLocaleDateString('en-BD', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function createExpenseId() {
+      return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+
+    let expensesNeedSave = false;
+
+    function readExpenses() {
+      try {
+        const savedExpenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(savedExpenses)) {
+          throw new Error('Saved expenses are not in the expected format.');
+        }
+        const normalizedExpenses = savedExpenses.map((expense) => ({
+          ...expense,
+          id: expense.id || createExpenseId(),
+          date: normalizeDateKey(expense.date)
+        })).filter((expense) => expense.date);
+        expensesNeedSave = JSON.stringify(savedExpenses) !== JSON.stringify(normalizedExpenses);
+        return normalizedExpenses;
+      } catch (error) {
+        console.error('Unable to load saved expenses:', error);
+        window.alert('Saved expenses could not be loaded. Please check your browser storage.');
+        return [];
+      }
+    }
+
+    function readMonthlyBudget() {
+      const savedBudget = Number(localStorage.getItem(BUDGET_KEY));
+      return Number.isFinite(savedBudget) && savedBudget > 0 ? savedBudget : 0;
+    }
+
+    let expenses = readExpenses();
+    let monthlyBudget = readMonthlyBudget();
+
+    function saveExpenses() {
+      try {
+        expenses = expenses.map((expense) => ({
+          ...expense,
+          date: normalizeDateKey(expense.date)
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+        return true;
+      } catch (error) {
+        console.error('Unable to save expenses:', error);
+        window.alert('Your expense could not be saved. Please check available browser storage.');
+        return false;
+      }
+    }
+
+    function getMonthlyExpenses() {
+      const currentMonth = getLocalDateKey().slice(0, 7);
+      return expenses.filter((expense) => normalizeDateKey(expense.date).slice(0, 7) === currentMonth);
+    }
+
+    function renderCategoryBreakdown(monthExpenses) {
+      const amountsByCategory = Object.fromEntries(
+        expenseCategories.map((category) => [category, 0])
+      );
+      monthExpenses.forEach((expense) => {
+        if (Object.prototype.hasOwnProperty.call(amountsByCategory, expense.category)) {
+          amountsByCategory[expense.category] += Number(expense.amount) || 0;
+        }
+      });
+
+      const total = Object.values(amountsByCategory).reduce((sum, amount) => sum + amount, 0);
+      categoryBreakdownContent.replaceChildren();
+      if (total <= 0) {
+        const emptyState = document.createElement('div');
+        emptyState.className = 'empty-state';
+        emptyState.textContent = 'Add expenses to see category breakdown';
+        categoryBreakdownContent.appendChild(emptyState);
+        return;
+      }
+
+      let accumulatedPercent = 0;
+      const gradientStops = expenseCategories.map((category, index) => {
+        const startPercent = accumulatedPercent;
+        accumulatedPercent += (amountsByCategory[category] / total) * 100;
+        const endPercent = index === expenseCategories.length - 1 ? 100 : accumulatedPercent;
+        return `${categoryColors[category]} ${startPercent}% ${endPercent}%`;
+      });
+
+      const layout = document.createElement('div');
+      layout.className = 'category-breakdown';
+      const donut = document.createElement('div');
+      donut.className = 'category-donut';
+      donut.setAttribute('role', 'img');
+      donut.setAttribute('aria-label', `Monthly expenses total ${formatCurrency(total)} by category`);
+      donut.style.background = `conic-gradient(${gradientStops.join(', ')})`;
+
+      const donutCenter = document.createElement('div');
+      donutCenter.className = 'category-donut-center';
+      const donutLabel = document.createElement('span');
+      donutLabel.className = 'category-donut-label';
+      donutLabel.textContent = 'Monthly total';
+      const donutTotal = document.createElement('span');
+      donutTotal.className = 'category-donut-total';
+      donutTotal.textContent = formatCurrency(total);
+      donutCenter.append(donutLabel, donutTotal);
+      donut.appendChild(donutCenter);
+
+      const breakdownList = document.createElement('div');
+      breakdownList.className = 'category-breakdown-list';
+      expenseCategories.forEach((category) => {
+        const amount = amountsByCategory[category];
+        const share = (amount / total) * 100;
+        const item = document.createElement('div');
+        item.className = 'category-breakdown-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'category-breakdown-meta';
+        const name = document.createElement('span');
+        name.className = 'category-breakdown-name';
+        const dot = document.createElement('span');
+        dot.className = 'category-color-dot';
+        dot.style.backgroundColor = categoryColors[category];
+        const categoryLabel = document.createElement('span');
+        categoryLabel.textContent = category;
+        name.append(dot, categoryLabel);
+
+        const amountLabel = document.createElement('span');
+        amountLabel.className = 'category-breakdown-amount';
+        amountLabel.appendChild(document.createTextNode(formatCurrency(amount)));
+        const shareLabel = document.createElement('span');
+        shareLabel.className = 'category-breakdown-share';
+        shareLabel.textContent = '·';
+        const percentageLabel = document.createElement('span');
+        percentageLabel.className = 'category-breakdown-share';
+        percentageLabel.textContent = `${share.toFixed(1)}%`;
+        amountLabel.append(shareLabel, percentageLabel);
+        meta.append(name, amountLabel);
+
+        const track = document.createElement('div');
+        track.className = 'category-breakdown-track';
+        const fill = document.createElement('div');
+        fill.className = 'category-breakdown-fill';
+        fill.style.width = `${share}%`;
+        fill.style.backgroundColor = categoryColors[category];
+        track.appendChild(fill);
+        item.append(meta, track);
+        breakdownList.appendChild(item);
+      });
+
+      layout.append(donut, breakdownList);
+      categoryBreakdownContent.appendChild(layout);
+    }
+
+    function updateTotalsAndBudget() {
+      const today = getLocalDateKey();
+      const todayAmount = expenses
+        .filter((expense) => normalizeDateKey(expense.date) === today)
+        .reduce((total, expense) => total + Number(expense.amount), 0);
+      const currentMonthExpenses = getMonthlyExpenses();
+      const monthAmount = currentMonthExpenses
+        .reduce((total, expense) => total + Number(expense.amount), 0);
+
+      todayTotal.textContent = formatCurrency(todayAmount);
+      monthTotal.textContent = formatCurrency(monthAmount);
+      renderCategoryBreakdown(currentMonthExpenses);
+
+      if (monthlyBudget <= 0) {
+        remainingBudget.textContent = 'Not Set';
+        remainingBudget.className = 'stat-value text-muted';
+        budgetProgressWrapper.classList.add('hidden');
+        return;
+      }
+
+      const remaining = monthlyBudget - monthAmount;
+      const percentUsed = (monthAmount / monthlyBudget) * 100;
+      const displayedPercent = Number(percentUsed.toFixed(1));
+      const progressColor = percentUsed >= 100
+        ? '#dc2626'
+        : percentUsed >= 80
+          ? '#d97706'
+          : '#10b981';
+
+      remainingBudget.textContent = formatCurrency(remaining);
+      remainingBudget.className = `stat-value ${remaining < 0 ? 'text-red' : 'text-emerald'}`;
+      budgetProgressWrapper.classList.remove('hidden');
+      budgetBar.style.width = `${Math.min(percentUsed, 100)}%`;
+      budgetBar.style.backgroundColor = progressColor;
+      budgetPercentText.textContent = `${displayedPercent}% used`;
+      budgetLimitText.textContent = `Limit: ${formatCurrency(monthlyBudget)}`;
+
+      budgetAlert.className = 'alert-box hidden';
+      budgetAlert.textContent = '';
+      if (percentUsed >= 100) {
+        budgetAlert.className = 'alert-box alert-danger';
+        budgetAlert.textContent = `Budget exceeded by ${formatCurrency(Math.abs(remaining))}.`;
+      } else if (percentUsed >= 80) {
+        budgetAlert.className = 'alert-box alert-warn';
+        budgetAlert.textContent = `You have ${formatCurrency(remaining)} left in this month's budget.`;
+      }
+    }
+
+    function renderExpenses() {
+      const visibleExpenses = getFilteredExpenses();
+
+      expenseList.replaceChildren();
+      if (visibleExpenses.length === 0) {
+        const emptyState = document.createElement('div');
+        emptyState.className = 'empty-state';
+        emptyState.textContent = 'No expenses found.';
+        expenseList.appendChild(emptyState);
+        return;
+      }
+
+      visibleExpenses.forEach((expense) => {
+        const item = document.createElement('article');
+        item.className = 'expense-item';
+
+        const left = document.createElement('div');
+        left.className = 'item-left';
+
+        const category = document.createElement('span');
+        category.className = `badge badge-${expense.category}`;
+        category.textContent = expense.category;
+        left.appendChild(category);
+
+        const details = document.createElement('div');
+        const note = document.createElement('div');
+        note.className = 'item-note';
+        note.textContent = expense.note || expense.category;
+        const date = document.createElement('div');
+        date.className = 'item-date';
+        date.textContent = formatDate(expense.date);
+        details.append(note, date);
+        left.appendChild(details);
+
+        const right = document.createElement('div');
+        right.className = 'item-right';
+        const amount = document.createElement('span');
+        amount.className = 'item-amount';
+        amount.textContent = formatCurrency(expense.amount);
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'btn-delete';
+        deleteButton.dataset.action = 'delete';
+        deleteButton.dataset.expenseId = expense.id;
+        deleteButton.textContent = 'Delete';
+        deleteButton.setAttribute('aria-label', `Delete ${expense.note || expense.category} expense`);
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'btn-edit';
+        editButton.dataset.action = 'edit';
+        editButton.dataset.expenseId = expense.id;
+        editButton.textContent = 'Edit';
+        editButton.setAttribute('aria-label', `Edit ${expense.note || expense.category} expense`);
+        right.append(amount, editButton, deleteButton);
+        item.append(left, right);
+        expenseList.appendChild(item);
+      });
+    }
+
+    function getFilteredExpenses() {
+      const selectedFilter = filterSelect.value;
+      const today = getLocalDateKey();
+      const searchTerm = expenseSearch.value.trim().toLocaleLowerCase();
+      return expenses.filter((expense) => {
+        const matchesFilter = selectedFilter === 'Today'
+          ? normalizeDateKey(expense.date) === today
+          : selectedFilter === 'All' || expense.category === selectedFilter;
+        const searchableText = `${expense.note || ''} ${expense.category || ''}`.toLocaleLowerCase();
+        return matchesFilter && searchableText.includes(searchTerm);
+      });
+    }
+
+    function resetExpenseForm() {
+      editingExpenseId = null;
+      expenseForm.reset();
+      dateInput.value = getLocalDateKey();
+      expenseFormTitle.textContent = 'Add New Expense';
+      expenseSubmitButton.textContent = '+ Add Expense';
+      cancelEditButton.classList.add('hidden');
+    }
+
+    function startEditingExpense(expense) {
+      editingExpenseId = expense.id;
+      document.getElementById('amount').value = String(expense.amount);
+      document.getElementById('category').value = expense.category;
+      document.getElementById('note').value = expense.note || '';
+      dateInput.value = normalizeDateKey(expense.date);
+      expenseFormTitle.textContent = 'Edit Expense';
+      expenseSubmitButton.textContent = 'Update Expense';
+      cancelEditButton.classList.remove('hidden');
+      expenseForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('amount').focus({ preventScroll: true });
+    }
+
+    function escapeCsvField(value) {
+      return `"${String(value ?? '').replace(/"/g, '""')}"`;
+    }
+
+    function downloadFilteredExpensesCsv() {
+      const filteredExpenses = getFilteredExpenses();
+      if (filteredExpenses.length === 0) {
+        window.alert('There are no expenses to export.');
+        return;
+      }
+
+      const rows = [
+        ['Date', 'Category', 'Note', 'Amount (BDT)'],
+        ...filteredExpenses.map((expense) => [
+          normalizeDateKey(expense.date),
+          expense.category,
+          expense.note || '',
+          Number(expense.amount)
+        ])
+      ];
+      const total = filteredExpenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
+      rows.push(['Total', '', '', total]);
+
+      const csvContent = `\uFEFF${rows.map((row) => row.map(escapeCsvField).join(',')).join('\r\n')}`;
+      const csvBlob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const downloadUrl = URL.createObjectURL(csvBlob);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = downloadUrl;
+      downloadLink.download = `expenses_${getLocalDateKey()}.csv`;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    }
+
+    dateInput.value = getLocalDateKey();
+    budgetInput.value = monthlyBudget > 0 ? String(monthlyBudget) : '';
+
+    if (expensesNeedSave) {
+      saveExpenses();
+    }
+
+    expenseForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!expenseForm.reportValidity()) return;
+
+      const amount = Number(document.getElementById('amount').value);
+      const date = dateInput.value;
+      if (!Number.isFinite(amount) || amount <= 0 || !date) return;
+
+      const expense = {
+        ...(editingExpenseId ? expenses.find((item) => item.id === editingExpenseId) : {}),
+        id: editingExpenseId || createExpenseId(),
+        amount,
+        category: document.getElementById('category').value,
+        note: document.getElementById('note').value.trim(),
+        date: normalizeDateKey(date)
+      };
+      const editingIndex = editingExpenseId
+        ? expenses.findIndex((item) => item.id === editingExpenseId)
+        : -1;
+      if (editingExpenseId && editingIndex === -1) {
+        window.alert('This expense could not be found. Please refresh the page and try again.');
+        resetExpenseForm();
+        return;
+      }
+      const previousExpense = editingIndex >= 0 ? expenses[editingIndex] : null;
+      if (editingIndex >= 0) {
+        expenses[editingIndex] = expense;
+      } else {
+        expenses.unshift(expense);
+      }
+      if (!saveExpenses()) {
+        if (editingIndex >= 0) {
+          expenses[editingIndex] = previousExpense;
+        } else {
+          expenses.shift();
+        }
+        return;
+      }
+
+      resetExpenseForm();
+      filterSelect.value = 'All';
+      expenseSearch.value = '';
+      renderExpenses();
+      updateTotalsAndBudget();
+    });
+
+    budgetForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!budgetForm.reportValidity()) return;
+
+      const newBudget = Number(budgetInput.value);
+      if (!Number.isFinite(newBudget) || newBudget <= 0) return;
+      try {
+        localStorage.setItem(BUDGET_KEY, String(newBudget));
+        monthlyBudget = newBudget;
+      } catch (error) {
+        console.error('Unable to save monthly budget:', error);
+        window.alert('Your monthly budget could not be saved. Please check available browser storage.');
+        return;
+      }
+      updateTotalsAndBudget();
+    });
+
+    expenseList.addEventListener('click', (event) => {
+      const actionButton = event.target.closest('[data-action][data-expense-id]');
+      if (!actionButton) return;
+
+      const expenseIndex = expenses.findIndex((expense) => expense.id === actionButton.dataset.expenseId);
+      if (expenseIndex === -1) return;
+      if (actionButton.dataset.action === 'edit') {
+        startEditingExpense(expenses[expenseIndex]);
+        return;
+      }
+
+      if (actionButton.dataset.action !== 'delete') return;
+      const [deletedExpense] = expenses.splice(expenseIndex, 1);
+      if (!saveExpenses()) {
+        expenses.splice(expenseIndex, 0, deletedExpense);
+        return;
+      }
+      if (editingExpenseId === deletedExpense.id) resetExpenseForm();
+      renderExpenses();
+      updateTotalsAndBudget();
+    });
+
+    filterSelect.addEventListener('change', renderExpenses);
+    expenseSearch.addEventListener('input', renderExpenses);
+    downloadCsvButton.addEventListener('click', downloadFilteredExpensesCsv);
+    cancelEditButton.addEventListener('click', () => {
+      resetExpenseForm();
+      renderExpenses();
+    });
+
+    renderExpenses();
+    updateTotalsAndBudget();
+  </script>
+</body>
+</html>
