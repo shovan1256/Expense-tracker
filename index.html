@@ -864,6 +864,281 @@
       outline: 3px solid rgba(167, 243, 208, 0.7);
       outline-offset: 2px;
     }
+    .header-actions {
+      flex-wrap: wrap;
+    }
+    .account-button,
+    .inbox-button,
+    .admin-button {
+      display: inline-flex;
+      position: relative;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .account-button:hover,
+    .inbox-button:hover,
+    .admin-button:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+    .header-button-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+    .account-profile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-size: 12px;
+    }
+    .account-email {
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .signout-button {
+      padding: 6px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+    .inbox-count {
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      display: grid;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      place-items: center;
+      border: 2px solid #172033;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .app-status {
+      display: none;
+      margin: 0 0 16px;
+      padding: 10px 13px;
+      border: 1px solid #fbbf24;
+      border-radius: 10px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 13px;
+    }
+    .app-status.visible {
+      display: block;
+    }
+    .app-modal,
+    .app-overlay {
+      position: fixed;
+      z-index: 10000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(7px);
+    }
+    .app-modal.hidden,
+    .app-overlay.hidden {
+      display: none !important;
+    }
+    .modal-panel {
+      width: min(100%, 620px);
+      max-height: min(88vh, 760px);
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-header h2 {
+      color: var(--text-primary);
+      font-size: 20px;
+    }
+    .modal-close {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-item);
+      color: var(--text-primary);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-actions,
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .notice-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .notice-item {
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-item);
+    }
+    .notice-item h3 {
+      margin-bottom: 4px;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    .notice-item p,
+    .notice-date {
+      color: var(--text-secondary);
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .notice-date {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .notice-unread {
+      border-color: #6366f1;
+    }
+    .admin-section {
+      padding: 16px 0;
+      border-top: 1px solid var(--border-color);
+    }
+    .admin-section h3 {
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    .admin-form {
+      display: grid;
+      gap: 9px;
+    }
+    .admin-form input,
+    .admin-form textarea {
+      width: 100%;
+    }
+    .admin-form textarea {
+      min-height: 92px;
+      resize: vertical;
+      padding: 10px 11px;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font: inherit;
+    }
+    .maintenance-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .maintenance-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: #ef4444;
+    }
+    .splash-panel,
+    .maintenance-panel {
+      width: min(100%, 520px);
+      padding: 34px 30px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      text-align: center;
+      box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+    }
+    .splash-panel h2,
+    .maintenance-panel h2 {
+      margin: 14px 0 8px;
+      font-size: clamp(22px, 5vw, 30px);
+      letter-spacing: -0.035em;
+    }
+    .splash-panel p,
+    .maintenance-panel p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .splash-logo {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto;
+    }
+    .splash-track {
+      height: 10px;
+      overflow: hidden;
+      margin: 24px 0 10px;
+      border-radius: 999px;
+      background: #334155;
+    }
+    .splash-progress {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4f46e5, #34d399);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
+      transition: width 0.16s linear;
+    }
+    .splash-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .maintenance-panel .maintenance-symbol {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto;
+      place-items: center;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      font-size: 28px;
+    }
+    [data-theme="dark"] .app-status {
+      border-color: #854d0e;
+      background: #422006;
+      color: #fde68a;
+    }
     .theme-toggle svg {
       width: 17px;
       height: 17px;
@@ -1074,6 +1349,12 @@
       }
       .theme-toggle {
         padding: 0 11px;
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .account-email {
+        max-width: 120px;
       }
     }
     body,
@@ -1346,9 +1627,28 @@
           </svg>
           <span id="themeToggleLabel">Dark Mode</span>
         </button>
+        <button type="button" id="accountButton" class="account-button">
+          <svg class="header-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span id="accountButtonLabel">Data Transfer / Google Sign-In</span>
+        </button>
+        <div id="accountProfile" class="account-profile hidden">
+          <span id="accountEmail" class="account-email"></span>
+          <button type="button" id="signOutButton" class="signout-button">Sign Out</button>
+        </div>
+        <button type="button" id="inboxButton" class="inbox-button" aria-label="Open inbox">
+          <svg class="header-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5.5h16v14H4zM4 14h4l1.5 2h5L16 14h4M8 9h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Inbox</span>
+          <span id="inboxCount" class="inbox-count hidden">0</span>
+        </button>
+        <button type="button" id="adminButton" class="admin-button hidden">Admin</button>
       </div>
     </header>
 
+    <div id="appStatusMessage" class="app-status" role="status"></div>
     <!-- Summary Cards -->
     <section class="grid-3">
       <div class="card kpi-card kpi-card-today">
@@ -1486,6 +1786,79 @@
     </main>
   </div>
 
+  <div id="inboxModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="inboxTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="inboxTitle">TakaFlow Inbox</h2>
+        <button type="button" class="modal-close" data-close-modal="inboxModal" aria-label="Close inbox">&times;</button>
+      </div>
+      <p class="section-sub">Announcements, maintenance schedules, and update notes.</p>
+      <div id="noticeList" class="notice-list"></div>
+      <div class="modal-actions">
+        <button type="button" id="markAllReadButton" class="btn btn-dark">Mark all as read</button>
+        <button type="button" class="btn btn-cancel" data-close-modal="inboxModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="adminTitle">TakaFlow Admin</h2>
+        <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Close admin panel">&times;</button>
+      </div>
+      <section class="admin-section">
+        <h3>Send Inbox Notice</h3>
+        <form id="noticeForm" class="admin-form">
+          <input type="text" id="noticeTitle" maxlength="120" placeholder="Notice title" required />
+          <textarea id="noticeMessage" maxlength="4000" placeholder="Announcement message" required></textarea>
+          <button type="submit" class="btn btn-primary">Publish Notice</button>
+        </form>
+      </section>
+      <section class="admin-section">
+        <h3>Server Maintenance</h3>
+        <label class="maintenance-toggle">
+          <input type="checkbox" id="maintenanceSwitch" />
+          Enable maintenance mode
+        </label>
+        <form id="maintenanceForm" class="admin-form">
+          <textarea id="maintenanceMessage" maxlength="2000" placeholder="Maintenance schedule and message"></textarea>
+          <button type="submit" class="btn btn-dark">Save Maintenance Settings</button>
+        </form>
+      </section>
+      <section class="admin-section">
+        <h3>Push Live Update</h3>
+        <form id="releaseForm" class="admin-form">
+          <textarea id="releaseNotes" maxlength="4000" placeholder="Patch notes for this update"></textarea>
+          <button type="submit" class="btn btn-primary">Push Live Update</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div id="resourceOverlay" class="app-overlay hidden" role="status" aria-live="polite">
+    <div class="splash-panel">
+      <svg class="splash-logo" viewBox="0 0 38 38" aria-hidden="true">
+        <defs><linearGradient id="splashGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b" /><stop offset="1" stop-color="#059669" /></linearGradient></defs>
+        <rect width="38" height="38" rx="11" fill="url(#splashGradient)" />
+        <path d="M9 15.5h18a2.5 2.5 0 0 1 2.5 2.5v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V16a4 4 0 0 1 4-4h13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+        <text x="19" y="25" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">৳</text>
+      </svg>
+      <h2 id="resourceTitle">Downloading Additional Resources...</h2>
+      <p>Preparing TakaFlow for your next session.</p>
+      <div class="splash-track"><div id="resourceProgress" class="splash-progress"></div></div>
+      <div class="splash-meta"><span id="resourcePercent">0%</span><span>2.8 MB</span></div>
+    </div>
+  </div>
+
+  <div id="maintenanceOverlay" class="app-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="maintenanceTitle">
+    <div class="maintenance-panel">
+      <div class="maintenance-symbol" aria-hidden="true">⌁</div>
+      <h2 id="maintenanceTitle">Server Under Maintenance</h2>
+      <p id="maintenanceOverlayMessage">TakaFlow is temporarily unavailable while scheduled maintenance is in progress.</p>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'daily_expenses_bdt';
     const BUDGET_KEY = 'monthly_budget_bdt';
@@ -1536,6 +1909,9 @@
       if (persist) {
         try {
           localStorage.setItem('takaflow_theme', selectedTheme);
+          window.dispatchEvent(new CustomEvent('takaflow:local-settings', {
+            detail: { theme: selectedTheme }
+          }));
         } catch (error) {
           console.error('Unable to save theme preference:', error);
           window.alert('Your theme preference could not be saved in browser storage.');
@@ -1635,6 +2011,61 @@
     let expenses = readExpenses();
     let monthlyBudget = readMonthlyBudget();
 
+    window.addEventListener('takaflow:cloud-expenses', (event) => {
+      if (!Array.isArray(event.detail?.expenses)) return;
+      expenses = event.detail.expenses
+        .map((expense) => ({
+          ...expense,
+          id: String(expense.id || createExpenseId()),
+          amount: Number(expense.amount),
+          category: String(expense.category || 'Others'),
+          note: String(expense.note || ''),
+          date: normalizeDateKey(expense.date)
+        }))
+        .filter((expense) =>
+          expense.date &&
+          Number.isFinite(expense.amount) &&
+          expense.amount > 0 &&
+          expenseCategories.includes(expense.category)
+        );
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+      } catch (error) {
+        console.error('Unable to apply synced expenses locally:', error);
+        window.alert('Synced expenses could not be stored in this browser.');
+      }
+      renderExpenses();
+      updateTotalsAndBudget();
+    });
+
+    window.addEventListener('takaflow:cloud-settings', (event) => {
+      const settings = event.detail || {};
+      if (Number.isFinite(Number(settings.monthlyBudget)) && Number(settings.monthlyBudget) >= 0) {
+        monthlyBudget = Number(settings.monthlyBudget);
+        try {
+          if (monthlyBudget > 0) {
+            localStorage.setItem(BUDGET_KEY, String(monthlyBudget));
+          } else {
+            localStorage.removeItem(BUDGET_KEY);
+          }
+        } catch (error) {
+          console.error('Unable to apply synced budget locally:', error);
+          window.alert('The synced budget could not be stored in this browser.');
+        }
+        budgetInput.value = monthlyBudget > 0 ? String(monthlyBudget) : '';
+      }
+      if (settings.theme === 'light' || settings.theme === 'dark') {
+        try {
+          localStorage.setItem('takaflow_theme', settings.theme);
+        } catch (error) {
+          console.error('Unable to apply synced theme locally:', error);
+        }
+        applyTheme(settings.theme);
+      }
+      renderExpenses();
+      updateTotalsAndBudget();
+    });
+
     function saveExpenses() {
       try {
         expenses = expenses.map((expense) => ({
@@ -1642,6 +2073,9 @@
           date: normalizeDateKey(expense.date)
         }));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+        window.dispatchEvent(new CustomEvent('takaflow:local-expenses', {
+          detail: { expenses: JSON.parse(JSON.stringify(expenses)) }
+        }));
         return true;
       } catch (error) {
         console.error('Unable to save expenses:', error);
@@ -1993,6 +2427,9 @@
         return;
       }
       updateTotalsAndBudget();
+      window.dispatchEvent(new CustomEvent('takaflow:local-settings', {
+        detail: { monthlyBudget }
+      }));
     });
 
     expenseList.addEventListener('click', (event) => {
@@ -2027,6 +2464,716 @@
 
     renderExpenses();
     updateTotalsAndBudget();
+  </script>
+  <script>
+    window.TakaFlowSplash = (() => {
+      const overlay = document.getElementById('resourceOverlay');
+      const title = document.getElementById('resourceTitle');
+      const bar = document.getElementById('resourceProgress');
+      const percent = document.getElementById('resourcePercent');
+      let progress = 0;
+      let targetVersion = null;
+      let intervalId = null;
+
+      function start(message) {
+        window.clearInterval(intervalId);
+        progress = 0;
+        targetVersion = null;
+        title.textContent = message;
+        bar.style.width = '0%';
+        percent.textContent = '0%';
+        overlay.classList.remove('hidden');
+        intervalId = window.setInterval(() => {
+          progress = Math.min(100, progress + 2 + Math.random() * 5);
+          const roundedProgress = Math.min(100, Math.round(progress));
+          bar.style.width = `${roundedProgress}%`;
+          percent.textContent = `${roundedProgress}%`;
+          if (progress >= 100) {
+            window.clearInterval(intervalId);
+            try {
+              localStorage.setItem('takaflow_live_version', targetVersion || 'offline-1.0.0');
+            } catch (error) {
+              console.error('Unable to cache the live version:', error);
+            }
+            window.setTimeout(() => overlay.classList.add('hidden'), 220);
+          }
+        }, 55);
+      }
+
+      function finish(version) {
+        if (version) targetVersion = version;
+        if (progress >= 100 && targetVersion) {
+          try {
+            localStorage.setItem('takaflow_live_version', targetVersion);
+          } catch (error) {
+            console.error('Unable to cache the live version:', error);
+          }
+        }
+      }
+
+      return { start, finish };
+    })();
+  </script>
+  <script type="module">
+    const ADMIN_EMAIL = 'shuvobhadra8@gmail.com';
+    const LIVE_VERSION_KEY = 'takaflow_live_version';
+    const READ_IDS_KEY_PREFIX = 'takaflow_read_inbox_';
+    const LAST_CLOUD_UID_KEY = 'takaflow_last_cloud_uid';
+    const firebaseConfig = {
+      apiKey: 'AIzaSyBDDHeBPLHiJvlFqRqz56L1_LC9DPg1HJw',
+      authDomain: 'takaflow-fc6af.firebaseapp.com',
+      projectId: 'takaflow-fc6af',
+      storageBucket: 'takaflow-fc6af.firebasestorage.app',
+      messagingSenderId: '260657985399',
+      appId: '1:260657985399:web:808e4e284aaaf4331ad372',
+      measurementId: 'G-SYTY437J33'
+    };
+
+    const accountButton = document.getElementById('accountButton');
+    const accountButtonLabel = document.getElementById('accountButtonLabel');
+    const accountProfile = document.getElementById('accountProfile');
+    const accountEmail = document.getElementById('accountEmail');
+    const signOutButton = document.getElementById('signOutButton');
+    const inboxButton = document.getElementById('inboxButton');
+    const inboxCount = document.getElementById('inboxCount');
+    const inboxModal = document.getElementById('inboxModal');
+    const noticeList = document.getElementById('noticeList');
+    const markAllReadButton = document.getElementById('markAllReadButton');
+    const adminButton = document.getElementById('adminButton');
+    const adminModal = document.getElementById('adminModal');
+    const noticeForm = document.getElementById('noticeForm');
+    const maintenanceForm = document.getElementById('maintenanceForm');
+    const maintenanceSwitch = document.getElementById('maintenanceSwitch');
+    const maintenanceMessage = document.getElementById('maintenanceMessage');
+    const releaseForm = document.getElementById('releaseForm');
+    const appStatusMessage = document.getElementById('appStatusMessage');
+    const maintenanceOverlay = document.getElementById('maintenanceOverlay');
+    const maintenanceOverlayMessage = document.getElementById('maintenanceOverlayMessage');
+    const closeModalButtons = document.querySelectorAll('[data-close-modal]');
+    accountButton.disabled = true;
+    inboxButton.disabled = true;
+
+    function showStatus(message) {
+      appStatusMessage.textContent = message;
+      appStatusMessage.classList.add('visible');
+    }
+
+    function hideStatus() {
+      appStatusMessage.textContent = '';
+      appStatusMessage.classList.remove('visible');
+    }
+
+    function showModal(modal) {
+      modal.classList.remove('hidden');
+    }
+
+    function hideModal(modal) {
+      modal.classList.add('hidden');
+    }
+
+    closeModalButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const modal = document.getElementById(button.dataset.closeModal);
+        if (modal) hideModal(modal);
+      });
+    });
+
+    [inboxModal, adminModal].forEach((modal) => {
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) hideModal(modal);
+      });
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        hideModal(inboxModal);
+        hideModal(adminModal);
+      }
+    });
+
+    const cachedVersionAtLaunch = (() => {
+      try {
+        return localStorage.getItem(LIVE_VERSION_KEY);
+      } catch (error) {
+        console.error('Unable to read cached live version:', error);
+        return null;
+      }
+    })();
+
+    if (!cachedVersionAtLaunch) {
+      window.TakaFlowSplash.start('Downloading Additional Resources...');
+    }
+
+    let firebase;
+    let auth;
+    let db;
+    try {
+      const firebaseModules = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
+      ]);
+      const [
+        { initializeApp },
+        { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut },
+        {
+          getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, query,
+          where, orderBy, onSnapshot, serverTimestamp, arrayUnion
+        }
+      ] = firebaseModules;
+
+      firebase = {
+        initializeApp, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup,
+        signInWithRedirect, getRedirectResult, signOut, getFirestore, collection, doc, getDoc,
+        getDocs, setDoc, addDoc, deleteDoc, query, where, orderBy, onSnapshot, serverTimestamp,
+        arrayUnion
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      auth = firebase.getAuth(app);
+      db = firebase.getFirestore(app);
+    } catch (error) {
+      console.error('Firebase could not be initialized:', error);
+      accountButton.disabled = true;
+      accountButton.title = 'Cloud services require a network connection and a secure web origin.';
+      inboxButton.disabled = true;
+      inboxButton.title = 'The cloud inbox requires a network connection.';
+      showStatus('Cloud services are unavailable. Guest expenses remain available locally; open TakaFlow over HTTPS or localhost to sign in and sync.');
+      window.TakaFlowSplash.finish(cachedVersionAtLaunch || 'offline-1.0.0');
+    }
+
+    if (firebase && auth && db) {
+      accountButton.disabled = false;
+      inboxButton.disabled = false;
+      const provider = new firebase.GoogleAuthProvider();
+      const inboxQuery = firebase.query(
+        firebase.collection(db, 'system_inbox'),
+        firebase.orderBy('createdAt', 'desc')
+      );
+      const statusRef = firebase.doc(db, 'system_config', 'status');
+      let currentUser = null;
+      let isAdmin = false;
+      let maintenanceState = { isMaintenance: false, maintenanceMessage: '' };
+      let notices = [];
+      let readNoticeIds = new Set();
+      let userDataRef = null;
+      let expenseCollectionRef = null;
+      let expenseListener = null;
+      let settingsListener = null;
+      let inboxListener = null;
+      let userListeners = [];
+      let cloudExpenseIds = new Set();
+      let localSyncQueue = Promise.resolve();
+      let applyingCloudData = false;
+      let lastStatusData = null;
+
+      function readJsonStorage(key, fallback) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || 'null');
+          return value ?? fallback;
+        } catch (error) {
+          console.error(`Unable to read ${key}:`, error);
+          return fallback;
+        }
+      }
+
+      function getUserReadIdsKey() {
+        return `${READ_IDS_KEY_PREFIX}${currentUser?.uid || 'guest'}`;
+      }
+
+      function loadLocalReadIds() {
+        const ids = readJsonStorage(getUserReadIdsKey(), []);
+        readNoticeIds = new Set(Array.isArray(ids) ? ids : []);
+      }
+
+      function saveLocalReadIds() {
+        try {
+          localStorage.setItem(getUserReadIdsKey(), JSON.stringify([...readNoticeIds]));
+        } catch (error) {
+          console.error('Unable to save inbox read state:', error);
+          showStatus('Inbox items were marked read for this session, but browser storage could not save the preference.');
+        }
+      }
+
+      function updateInboxBadge() {
+        const unreadCount = notices.filter((notice) => !readNoticeIds.has(notice.id)).length;
+        inboxCount.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
+        inboxCount.classList.toggle('hidden', unreadCount === 0);
+        inboxButton.setAttribute('aria-label', `Open inbox, ${unreadCount} unread`);
+      }
+
+      function formatNoticeDate(timestamp) {
+        const date = timestamp?.toDate ? timestamp.toDate() : null;
+        if (!date) return 'Just announced';
+        return date.toLocaleString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        });
+      }
+
+      function renderNotices() {
+        noticeList.replaceChildren();
+        if (notices.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'No announcements yet.';
+          noticeList.appendChild(empty);
+          updateInboxBadge();
+          return;
+        }
+
+        notices.forEach((notice) => {
+          const item = document.createElement('article');
+          item.className = `notice-item${readNoticeIds.has(notice.id) ? '' : ' notice-unread'}`;
+          const heading = document.createElement('h3');
+          heading.textContent = notice.title || 'TakaFlow Announcement';
+          const message = document.createElement('p');
+          message.textContent = notice.message || '';
+          const date = document.createElement('time');
+          date.className = 'notice-date';
+          date.textContent = formatNoticeDate(notice.createdAt);
+          item.append(heading, message, date);
+          noticeList.appendChild(item);
+        });
+        updateInboxBadge();
+      }
+
+      function stopUserListeners() {
+        userListeners.forEach((unsubscribe) => unsubscribe());
+        userListeners = [];
+        expenseListener = null;
+        settingsListener = null;
+        cloudExpenseIds = new Set();
+      }
+
+      function getLocalExpenses() {
+        const stored = readJsonStorage('daily_expenses_bdt', []);
+        return Array.isArray(stored) ? stored : [];
+      }
+
+      function getLocalSettings() {
+        const parsedBudget = Number(localStorage.getItem('monthly_budget_bdt'));
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('takaflow_theme') === 'dark' ? 'dark' : 'light';
+        } catch (error) {
+          console.error('Unable to read local theme preference:', error);
+        }
+        return {
+          monthlyBudget: Number.isFinite(parsedBudget) && parsedBudget > 0 ? parsedBudget : 0,
+          theme
+        };
+      }
+
+      function applyCloudExpenses(data) {
+        applyingCloudData = true;
+        window.dispatchEvent(new CustomEvent('takaflow:cloud-expenses', { detail: { expenses: data } }));
+        applyingCloudData = false;
+      }
+
+      function applyCloudSettings(settings) {
+        applyingCloudData = true;
+        window.dispatchEvent(new CustomEvent('takaflow:cloud-settings', { detail: settings }));
+        applyingCloudData = false;
+      }
+
+      async function transferLocalDataToAccount() {
+        const [cloudExpensesSnapshot, cloudSettingsSnapshot] = await Promise.all([
+          firebase.getDocs(firebase.query(expenseCollectionRef, firebase.where('type', '==', 'expense'))),
+          firebase.getDoc(userDataRef)
+        ]);
+        const previousCloudUid = localStorage.getItem(LAST_CLOUD_UID_KEY);
+        const switchingAccounts = Boolean(previousCloudUid && previousCloudUid !== currentUser.uid);
+        const cloudExpenses = cloudExpensesSnapshot.docs.map((snapshot) => ({
+          ...snapshot.data(),
+          id: snapshot.id
+        }));
+        const localExpenses = switchingAccounts ? [] : getLocalExpenses();
+        const merged = new Map(cloudExpenses.map((expense) => [expense.id, expense]));
+        localExpenses.forEach((expense) => merged.set(String(expense.id), expense));
+        const mergedExpenses = [...merged.values()];
+        const cloudSettings = cloudSettingsSnapshot.exists() ? cloudSettingsSnapshot.data() : {};
+        const localSettings = getLocalSettings();
+        const settings = {
+          monthlyBudget: !switchingAccounts && localSettings.monthlyBudget > 0
+            ? localSettings.monthlyBudget
+            : Number(cloudSettings.monthlyBudget) || 0,
+          theme: !switchingAccounts && localStorage.getItem('takaflow_theme')
+            ? localSettings.theme
+            : cloudSettings.theme === 'dark' ? 'dark' : 'light',
+          readInboxIds: [...new Set([
+            ...(Array.isArray(cloudSettings.readInboxIds) ? cloudSettings.readInboxIds : []),
+            ...readNoticeIds
+          ])]
+        };
+
+        await Promise.all(mergedExpenses.map((expense) => {
+          const { id, ...data } = expense;
+          return firebase.setDoc(firebase.doc(expenseCollectionRef, String(id)), {
+            id: String(id),
+            ...data,
+            type: 'expense'
+          }, { merge: true });
+        }));
+        await firebase.setDoc(userDataRef, settings, { merge: true });
+        localStorage.setItem(LAST_CLOUD_UID_KEY, currentUser.uid);
+        cloudExpenseIds = new Set(mergedExpenses.map((expense) => String(expense.id)));
+        readNoticeIds = new Set(settings.readInboxIds);
+        saveLocalReadIds();
+        applyCloudExpenses(mergedExpenses);
+        applyCloudSettings(settings);
+      }
+
+      async function syncExpensesToCloud(expenses) {
+        if (!currentUser || applyingCloudData || !expenseCollectionRef) return;
+        const localMap = new Map(expenses.map((expense) => [String(expense.id), expense]));
+        const writes = [];
+        localMap.forEach((expense, id) => {
+          const { id: _id, ...data } = expense;
+          writes.push(firebase.setDoc(firebase.doc(expenseCollectionRef, id), {
+            id,
+            ...data,
+            type: 'expense'
+          }, { merge: true }));
+        });
+        cloudExpenseIds.forEach((id) => {
+          if (!localMap.has(id)) writes.push(firebase.deleteDoc(firebase.doc(expenseCollectionRef, id)));
+        });
+        await Promise.all(writes);
+      }
+
+      async function syncSettingsToCloud(settings) {
+        if (!currentUser || applyingCloudData || !userDataRef) return;
+        const currentSettings = getLocalSettings();
+        await firebase.setDoc(userDataRef, {
+          monthlyBudget: Number.isFinite(Number(settings.monthlyBudget))
+            ? Number(settings.monthlyBudget)
+            : currentSettings.monthlyBudget,
+          theme: settings.theme || currentSettings.theme,
+          readInboxIds: [...readNoticeIds]
+        }, { merge: true });
+      }
+
+      function startUserListeners() {
+        expenseListener = firebase.onSnapshot(
+          firebase.query(expenseCollectionRef, firebase.where('type', '==', 'expense')),
+          (snapshot) => {
+            const syncedExpenses = snapshot.docs.map((item) => ({
+              ...item.data(),
+              id: item.id
+            }));
+            cloudExpenseIds = new Set(syncedExpenses.map((expense) => expense.id));
+            applyCloudExpenses(syncedExpenses);
+          },
+          (error) => {
+            console.error('Expense cloud listener failed:', error);
+            showStatus('Cloud expense updates stopped. Your local data is still available.');
+          }
+        );
+        settingsListener = firebase.onSnapshot(
+          userDataRef,
+          (snapshot) => {
+            if (!snapshot.exists()) return;
+            const settings = snapshot.data();
+            if (Array.isArray(settings.readInboxIds)) {
+              readNoticeIds = new Set(settings.readInboxIds);
+              saveLocalReadIds();
+              renderNotices();
+            }
+            applyCloudSettings(settings);
+          },
+          (error) => {
+            console.error('User settings cloud listener failed:', error);
+            showStatus('Cloud preferences could not be updated. Your local preferences remain available.');
+          }
+        );
+        userListeners.push(expenseListener, settingsListener);
+      }
+
+      function renderAccount(user) {
+        const authenticated = Boolean(user);
+        accountButton.classList.toggle('hidden', authenticated);
+        accountProfile.classList.toggle('hidden', !authenticated);
+        accountEmail.textContent = user?.email || 'Google account';
+        isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL;
+        adminButton.classList.toggle('hidden', !isAdmin);
+        renderMaintenanceOverlay();
+      }
+
+      function renderMaintenanceOverlay() {
+        const showMaintenance = maintenanceState.isMaintenance && !isAdmin;
+        maintenanceOverlayMessage.textContent = maintenanceState.maintenanceMessage ||
+          'TakaFlow is temporarily unavailable while scheduled maintenance is in progress.';
+        maintenanceOverlay.classList.toggle('hidden', !showMaintenance);
+      }
+
+      async function removeOldTemporaryCache() {
+        try {
+          const temporaryKeys = Object.keys(localStorage)
+            .filter((key) => key.startsWith('takaflow_temp_'));
+          temporaryKeys.forEach((key) => localStorage.removeItem(key));
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(cacheNames
+              .filter((name) => name.startsWith('takaflow-temp-'))
+              .map((name) => caches.delete(name)));
+          }
+        } catch (error) {
+          console.error('Unable to clear old temporary update cache:', error);
+        }
+      }
+
+      function processLiveVersion(version, releaseNotes) {
+        if (!version) return;
+        const cachedVersion = (() => {
+          try {
+            return localStorage.getItem(LIVE_VERSION_KEY);
+          } catch (error) {
+            console.error('Unable to read cached live version:', error);
+            return null;
+          }
+        })();
+        if (!cachedVersion || cachedVersion !== String(version)) {
+          const isUpdate = Boolean(cachedVersion);
+          window.TakaFlowSplash.start(isUpdate ? 'Downloading Live Update...' : 'Downloading Additional Resources...');
+          if (isUpdate) void removeOldTemporaryCache();
+          window.TakaFlowSplash.finish(String(version));
+          if (isUpdate && releaseNotes) {
+            showStatus(`TakaFlow updated to ${version}: ${releaseNotes}`);
+            window.setTimeout(hideStatus, 7000);
+          }
+        } else {
+          window.TakaFlowSplash.finish(String(version));
+        }
+      }
+
+      inboxListener = firebase.onSnapshot(
+        inboxQuery,
+        (snapshot) => {
+          notices = snapshot.docs.map((item) => ({
+            ...item.data(),
+            id: item.id
+          }));
+          renderNotices();
+        },
+        (error) => {
+          console.error('System inbox listener failed:', error);
+          showStatus('Inbox announcements are unavailable right now.');
+        }
+      );
+
+      const statusListener = firebase.onSnapshot(
+        statusRef,
+        (snapshot) => {
+          lastStatusData = snapshot.exists() ? snapshot.data() : {};
+          maintenanceState = {
+            isMaintenance: lastStatusData.isMaintenance === true,
+            maintenanceMessage: String(lastStatusData.maintenanceMessage || '')
+          };
+          renderMaintenanceOverlay();
+          maintenanceSwitch.checked = maintenanceState.isMaintenance;
+          maintenanceMessage.value = maintenanceState.maintenanceMessage;
+          const version = String(lastStatusData.liveVersion || '1.0.0');
+          processLiveVersion(version, lastStatusData.releaseNotes || '');
+        },
+        (error) => {
+          console.error('System status listener failed:', error);
+          showStatus('Live status could not be loaded. Guest tracking remains available.');
+          window.TakaFlowSplash.finish(cachedVersionAtLaunch || 'offline-1.0.0');
+        }
+      );
+
+      firebase.getRedirectResult(auth).catch((error) => {
+        if (error.code !== 'auth/no-auth-event') {
+          console.error('Google sign-in redirect failed:', error);
+          showStatus(`Google sign-in failed: ${error.message}`);
+        }
+      });
+
+      firebase.onAuthStateChanged(auth, async (user) => {
+        stopUserListeners();
+        currentUser = user;
+        loadLocalReadIds();
+        renderAccount(user);
+        renderNotices();
+
+        if (!user) {
+          userDataRef = null;
+          expenseCollectionRef = null;
+          hideStatus();
+          return;
+        }
+
+        showStatus('Linking your TakaFlow data to your Google account...');
+        userDataRef = firebase.doc(db, 'users', user.uid, 'takaFlowData', 'settings');
+        expenseCollectionRef = firebase.collection(db, 'users', user.uid, 'takaFlowData');
+        try {
+          await transferLocalDataToAccount();
+          startUserListeners();
+          hideStatus();
+        } catch (error) {
+          console.error('Account data transfer failed:', error);
+          showStatus(`Cloud data transfer failed: ${error.message}. Your local data is unchanged.`);
+        }
+      });
+
+      accountButton.addEventListener('click', async () => {
+        accountButton.disabled = true;
+        accountButtonLabel.textContent = 'Connecting...';
+        try {
+          await firebase.signInWithPopup(auth, provider);
+        } catch (error) {
+          if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              await firebase.signInWithRedirect(auth, provider);
+              return;
+            } catch (redirectError) {
+              console.error('Google sign-in redirect could not start:', redirectError);
+              showStatus(`Google sign-in failed: ${redirectError.message}`);
+            }
+          } else {
+            console.error('Google sign-in failed:', error);
+            showStatus(`Google sign-in failed: ${error.message}`);
+          }
+        } finally {
+          accountButton.disabled = false;
+          accountButtonLabel.textContent = 'Data Transfer / Google Sign-In';
+        }
+      });
+
+      signOutButton.addEventListener('click', async () => {
+        try {
+          await firebase.signOut(auth);
+        } catch (error) {
+          console.error('Sign out failed:', error);
+          showStatus(`Sign out failed: ${error.message}`);
+        }
+      });
+
+      inboxButton.addEventListener('click', () => {
+        renderNotices();
+        showModal(inboxModal);
+      });
+
+      markAllReadButton.addEventListener('click', async () => {
+        readNoticeIds = new Set([...readNoticeIds, ...notices.map((notice) => notice.id)]);
+        saveLocalReadIds();
+        renderNotices();
+        if (currentUser && userDataRef && notices.length > 0) {
+          try {
+            await firebase.setDoc(userDataRef, {
+              readInboxIds: firebase.arrayUnion(...notices.map((notice) => notice.id))
+            }, { merge: true });
+          } catch (error) {
+            console.error('Unable to sync inbox read state:', error);
+            showStatus(`Inbox read state could not sync: ${error.message}`);
+          }
+        }
+      });
+
+      adminButton.addEventListener('click', () => {
+        if (!isAdmin) return;
+        showModal(adminModal);
+      });
+
+      noticeForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!isAdmin) return;
+        const title = document.getElementById('noticeTitle').value.trim();
+        const message = document.getElementById('noticeMessage').value.trim();
+        if (!title || !message) return;
+        const submitButton = noticeForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          await firebase.addDoc(firebase.collection(db, 'system_inbox'), {
+            title,
+            message,
+            createdAt: firebase.serverTimestamp(),
+            authorEmail: currentUser.email
+          });
+          noticeForm.reset();
+          showStatus('Inbox notice published.');
+        } catch (error) {
+          console.error('Unable to publish inbox notice:', error);
+          showStatus(`Notice could not be published: ${error.message}`);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      maintenanceForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!isAdmin) return;
+        const submitButton = maintenanceForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        const nextMessage = maintenanceMessage.value.trim();
+        const nextMaintenance = maintenanceSwitch.checked;
+        try {
+          await firebase.setDoc(statusRef, {
+            isMaintenance: nextMaintenance,
+            maintenanceMessage: nextMessage,
+            liveVersion: String(lastStatusData?.liveVersion || '1.0.0'),
+            releaseNotes: String(lastStatusData?.releaseNotes || '')
+          }, { merge: true });
+          showStatus('Maintenance settings saved.');
+        } catch (error) {
+          console.error('Unable to save maintenance settings:', error);
+          showStatus(`Maintenance settings could not be saved: ${error.message}`);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      releaseForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!isAdmin) return;
+        const submitButton = releaseForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        const currentVersion = String(lastStatusData?.liveVersion || '1.0.0');
+        const match = currentVersion.match(/^(\d+)\.(\d+)\.(\d+)$/);
+        const nextVersion = match
+          ? `${match[1]}.${Number(match[2]) + 1}.0`
+          : '1.1.0';
+        const releaseNotes = document.getElementById('releaseNotes').value.trim();
+        try {
+          await firebase.setDoc(statusRef, {
+            liveVersion: nextVersion,
+            releaseNotes,
+            isMaintenance: maintenanceState.isMaintenance,
+            maintenanceMessage: maintenanceState.maintenanceMessage
+          }, { merge: true });
+          releaseForm.reset();
+          showStatus(`Live update ${nextVersion} has been pushed.`);
+        } catch (error) {
+          console.error('Unable to push live update:', error);
+          showStatus(`Live update could not be pushed: ${error.message}`);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      window.addEventListener('takaflow:local-expenses', (event) => {
+        if (!currentUser || applyingCloudData || !Array.isArray(event.detail?.expenses)) return;
+        localSyncQueue = localSyncQueue
+          .then(() => syncExpensesToCloud(event.detail.expenses))
+          .catch((error) => {
+            console.error('Expense cloud sync failed:', error);
+            showStatus(`Expense sync failed: ${error.message}. Local changes are saved on this device.`);
+          });
+      });
+
+      window.addEventListener('takaflow:local-settings', (event) => {
+        if (!currentUser || applyingCloudData) return;
+        localSyncQueue = localSyncQueue
+          .then(() => syncSettingsToCloud(event.detail || {}))
+          .catch((error) => {
+            console.error('Preference cloud sync failed:', error);
+            showStatus(`Preference sync failed: ${error.message}. Local preferences are saved on this device.`);
+          });
+      });
+    }
   </script>
 </body>
 </html>

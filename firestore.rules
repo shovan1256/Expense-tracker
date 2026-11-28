@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'shuvobhadra8@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validExpense(userId, documentId) {
+      return signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.type == 'expense'
+        && request.resource.data.keys().hasOnly([
+          'id',
+          'type',
+          'amount',
+          'category',
+          'note',
+          'date'
+        ])
+        && request.resource.data.id == documentId
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.category in [
+          'Food',
+          'Transport',
+          'Shopping',
+          'Bills',
+          'Health',
+          'Others'
+        ]
+        && request.resource.data.note is string
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function validSettings(userId) {
+      return signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'monthlyBudget',
+          'theme',
+          'readInboxIds'
+        ])
+        && request.resource.data.monthlyBudget is number
+        && request.resource.data.monthlyBudget >= 0
+        && request.resource.data.theme in ['light', 'dark']
+        && request.resource.data.readInboxIds is list
+        && request.resource.data.readInboxIds.size() <= 1000;
+    }
+
+    match /users/{userId}/takaFlowData/{documentId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if documentId == 'settings'
+        ? validSettings(userId)
+        : validExpense(userId, documentId);
+      allow delete: if signedIn()
+        && request.auth.uid == userId
+        && documentId != 'settings';
+    }
+
+    match /system_inbox/{noticeId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'title',
+          'message',
+          'createdAt',
+          'authorEmail'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 4000
+        && request.resource.data.authorEmail == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /system_config/{configId} {
+      allow read: if configId == 'status';
+      allow create, update: if configId == 'status'
+        && isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'isMaintenance',
+          'maintenanceMessage',
+          'liveVersion',
+          'releaseNotes'
+        ])
+        && request.resource.data.isMaintenance is bool
+        && request.resource.data.maintenanceMessage is string
+        && request.resource.data.maintenanceMessage.size() <= 2000
+        && request.resource.data.liveVersion is string
+        && request.resource.data.liveVersion.size() <= 40
+        && request.resource.data.releaseNotes is string
+        && request.resource.data.releaseNotes.size() <= 4000;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
