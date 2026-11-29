@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10b981" />
-  <title>TakaFlow</title>
+  <meta name="description" content="TakaFlow is a free, offline-ready daily expense tracker and smart budget management web app with cloud sync. Download the Android APK or use directly in your browser.">
+  <meta name="keywords" content="TakaFlow, Daily Expense Tracker, Budget App, Expense Manager Bangladesh, TakaFlow APK">
+  <title>TakaFlow - Daily Expense Tracker &amp; Smart Budget App</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%231e1b4b'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='38' height='38' rx='11' fill='url(%23g)'/%3E%3Cpath d='M9 15.5h18a2.5 2.5 0 0 1 2.5 2.5v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V16a4 4 0 0 1 4-4h13' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 21h8.5v5H21a2.5 2.5 0 0 1 0-5Z' fill='none' stroke='white' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='23.5' r='.8' fill='white'/%3E%3Cpath d='M11 18.5c2-2 3.2 2 5.2 0s3.2 2 5.2 0' fill='none' stroke='%236ee7b7' stroke-width='1.5' stroke-linecap='round'/%3E%3Ctext x='19' y='11' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='8' font-weight='700'%3E৳%3C/text%3E%3C/svg%3E" />
   <style>
@@ -869,6 +871,32 @@
     .header-actions {
       flex-wrap: wrap;
     }
+    .apk-download-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.22);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .apk-download-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(5, 150, 105, 0.3);
+    }
+    .apk-download-button:focus-visible {
+      outline: 3px solid rgba(167, 243, 208, 0.7);
+      outline-offset: 2px;
+    }
     .account-button,
     .inbox-button,
     .admin-button {
@@ -1619,6 +1647,7 @@
           <input type="number" id="budgetInput" min="1" step="any" placeholder="Set monthly budget" aria-label="Monthly budget amount" required />
           <button type="submit" class="btn btn-budget">Set Budget</button>
         </form>
+        <a href="./TakaFlow.apk" download="TakaFlow.apk" id="download-apk-btn" class="apk-download-button hidden">Download App (.apk)</a>
         <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
           <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
@@ -3178,6 +3207,12 @@
     }
   </script>
   <script>
+    const downloadApkButton = document.getElementById('download-apk-btn');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+    if (downloadApkButton && !isStandalone) {
+      downloadApkButton.classList.remove('hidden');
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js')
