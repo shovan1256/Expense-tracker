@@ -1647,7 +1647,7 @@
           <input type="number" id="budgetInput" min="1" step="any" placeholder="Set monthly budget" aria-label="Monthly budget amount" required />
           <button type="submit" class="btn btn-budget">Set Budget</button>
         </form>
-        <a href="./TakaFlow.apk" download="TakaFlow.apk" id="download-apk-btn" class="apk-download-button hidden">Download App (.apk)</a>
+        <a href="./TakaFlow.apk" download="TakaFlow.apk" id="download-apk-btn" class="apk-download-button">Download App (.apk)</a>
         <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
           <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
@@ -3209,8 +3209,8 @@
   <script>
     const downloadApkButton = document.getElementById('download-apk-btn');
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-    if (downloadApkButton && !isStandalone) {
-      downloadApkButton.classList.remove('hidden');
+    if (downloadApkButton && isStandalone) {
+      downloadApkButton.classList.add('hidden');
     }
 
     if ('serviceWorker' in navigator) {

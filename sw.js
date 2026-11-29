@@ -1,4 +1,4 @@
-const CACHE_NAME = 'takaflow-pwa-v1';
+const CACHE_NAME = 'takaflow-v2';
 const APP_SHELL = [
   '/Expense-tracker/',
   '/Expense-tracker/index.html',
